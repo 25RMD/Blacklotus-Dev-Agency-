@@ -187,7 +187,7 @@ export function ProjectSlider() {
                       opacity: isHovered ? 1 : 0,
                     }}
                   >
-                    <h3 className="text-white text-sm font-semibold tracking-wide">
+                    <h3 className="font-sans text-white text-sm font-semibold tracking-wide">
                       {project.title}
                     </h3>
                     <p className="text-zinc-400 text-[10px] uppercase tracking-[0.16em] mt-1">

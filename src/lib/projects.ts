@@ -114,25 +114,10 @@ export const projects = [
     url: "https://tabularasa.vercel.app/",
     imgWebp: "/projects/tabularasa.svg", // already lightweight
     imgFallback: "/projects/tabularasa.svg",
-    detailImage: "/projects/tabularasa.svg",
+    detailImage: "/projects/detail/tabularasa.png",
     tags: ["AI", "Data", "Africa"],
     brandColor: "#8338EC", // AI Purple
     textColor: "#ffffff"
-  },
-  {
-    id: "10",
-    title: "Medivision",
-    client: "Medivision",
-    year: "2025",
-    role: "Website",
-    description: "A cutting-edge AR simulator that brings anatomy to life with interactive 3D models.",
-    url: "https://medicalsimulator.vercel.app/",
-    imgWebp: "/projects/medivision.webp",
-    imgFallback: "/projects/medivision.png",
-    detailImage: "/projects/medivision.png",
-    tags: ["AR", "Medical", "3D"],
-    brandColor: "#06D6A0", // Medical Teal
-    textColor: "#111111"
   },
   {
     id: "11",
@@ -148,6 +133,21 @@ export const projects = [
     tags: ["PropTech", "Co-Living", "Payments"],
     brandColor: "#FFD700",
     textColor: "#111111"
+  },
+  {
+    id: "12",
+    title: "Owambe House",
+    client: "Owambe House",
+    year: "2026",
+    role: "Frontend Developer",
+    description: "Owambe House is a celebration-wear ecommerce experience for Nigerian occasion fashion, showcasing curated Aso-Ebi, Agbada, ready-to-wear pieces, accessories, custom sizing, and worldwide shipping.",
+    url: "https://owambe-omega.vercel.app/",
+    imgWebp: "/projects/detail/owambe.png",
+    imgFallback: "/projects/detail/owambe.png",
+    detailImage: "/projects/detail/owambe.png",
+    tags: ["Fashion", "Ecommerce", "Culture"],
+    brandColor: "#111111",
+    textColor: "#ffffff"
   }
 ]
 

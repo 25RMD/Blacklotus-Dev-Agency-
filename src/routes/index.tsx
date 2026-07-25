@@ -136,10 +136,25 @@ export async function loader() {
 }
 
 let hasSeenSplashThisSession = false
+const SPLASH_STORAGE_KEY = "hasSeenSplash"
+
+function getHasSeenSplash() {
+  if (hasSeenSplashThisSession) return true
+  if (typeof window === "undefined") return false
+
+  return window.sessionStorage.getItem(SPLASH_STORAGE_KEY) === "true"
+}
+
+function markSplashSeen() {
+  hasSeenSplashThisSession = true
+  if (typeof window === "undefined") return
+
+  window.sessionStorage.setItem(SPLASH_STORAGE_KEY, "true")
+}
 
 function App() {
   const location = useLocation()
-  const [isLoading, setIsLoading] = useState(!hasSeenSplashThisSession)
+  const [isLoading, setIsLoading] = useState(() => !getHasSeenSplash())
   const onReady=()=>{
       const id = location.hash?.slice(1);
       if (!id) return;
@@ -153,12 +168,13 @@ function App() {
   }
   useEffect(() => {
     if (!isLoading) {
-      hasSeenSplashThisSession = true
+      markSplashSeen()
     }
   }, [isLoading])
   // Skip splash screen when navigating via hash route, then scroll to hash
   useEffect(() => {
     if (location.hash && isLoading) {
+      markSplashSeen()
       setIsLoading(false)
     }
   }, [location.hash, isLoading])
@@ -217,8 +233,8 @@ function App() {
           <LoadingScreen
             key='loader'
             onLoadingComplete={() => {
+              markSplashSeen()
               setIsLoading(false)
-              sessionStorage.setItem("hasSeenSplash", "true")
             }}
           />
         )}
