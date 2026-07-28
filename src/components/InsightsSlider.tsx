@@ -23,8 +23,8 @@ export function InsightsSlider({ posts }: InsightsSliderProps) {
         </Link>
       </div>
 
-      <div className='w-full overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory pb-12'>
-        <div className='flex px-6 md:px-12 lg:px-16 gap-6 w-max'>
+      <div className='w-full overflow-x-auto md:scroll-px-12 lg:scroll-px-16 scroll-px-6 no-scrollbar scroll-smooth snap-x snap-mandatory pb-12'>
+        <div className='flex mx-6 md:mx-12 lg:mx-16 gap-6 w-max'>
           {posts.map((item) => (
             <Link
               key={item.slug}

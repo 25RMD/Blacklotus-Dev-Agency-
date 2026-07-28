@@ -135,26 +135,25 @@ export async function loader() {
   return getPosts()
 }
 
-let hasSeenSplashThisSession = false
 const SPLASH_STORAGE_KEY = "hasSeenSplash"
 
 function getHasSeenSplash() {
-  if (hasSeenSplashThisSession) return true
   if (typeof window === "undefined") return false
 
   return window.sessionStorage.getItem(SPLASH_STORAGE_KEY) === "true"
 }
 
 function markSplashSeen() {
-  hasSeenSplashThisSession = true
   if (typeof window === "undefined") return
-
   window.sessionStorage.setItem(SPLASH_STORAGE_KEY, "true")
 }
 
 function App() {
   const location = useLocation()
-  const [isLoading, setIsLoading] = useState(() => !getHasSeenSplash())
+  const [isLoading, setIsLoading] = useState(true)
+  useEffect(() => {
+    setIsLoading(!getHasSeenSplash());
+  }, []);
   const onReady=()=>{
       const id = location.hash?.slice(1);
       if (!id) return;
@@ -163,8 +162,6 @@ function App() {
         window.lenis.resize()
         window?.lenis?.scrollTo(location.hash)
       }
-      console.log("called oo")
-      console.log(el?.getBoundingClientRect().top)
   }
   useEffect(() => {
     if (!isLoading) {

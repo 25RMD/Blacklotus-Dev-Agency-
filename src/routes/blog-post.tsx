@@ -63,6 +63,16 @@ export const meta: Route.MetaFunction = ({ data, params }) => {
   })
 }
 
+function getReadingTime(text: string, wordsPerMinute = 200) {
+  const words = text.trim().split(/\s+/).length;
+  const minutes = Math.ceil(words / wordsPerMinute);
+
+  return {
+    words,
+    minutes,
+    text: `${minutes} min read`,
+  };
+}
 export default function BlogPost({ loaderData }: Route.ComponentProps) {
   const { metadata, content, slug, excerpt } = loaderData
   const [blogUrl, setBlogUrl] = useState<string>()
@@ -117,7 +127,7 @@ export default function BlogPost({ loaderData }: Route.ComponentProps) {
                   })}
                 </p>
                 <span>•</span>
-                <p>5 min read</p>
+                <p>{getReadingTime(content).text}</p>
               </div>
 
               {metadata.image && (
