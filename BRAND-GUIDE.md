@@ -545,7 +545,6 @@ Company (sm, opacity-70)
 - `/BL-logo.jpg` — Primary logo
 - `/blacklotus.svg` — Vector logo (legacy)
 - `/blacklotus.png` — Raster logo backup
-- `/bg-video/1.mp4`, `/bg-video/2.mp4` — Hero background videos
 - Project images in `/projects/`
 - `/professional-headshot.png` — Team/founder imagery
 

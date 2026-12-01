@@ -155,38 +155,6 @@ export function OverlayMenu({
               </a>
             </div>
 
-            {/* Right: Video Thumbnail */}
-            <div className='flex justify-start md:justify-end'>
-              <div
-                className='relative w-48 h-28 bg-zinc-900 rounded overflow-hidden group cursor-pointer'
-                onMouseEnter={() => videoRef.current?.play()}
-                onMouseLeave={() => {
-                  if (videoRef.current) {
-                    videoRef.current.pause()
-                    videoRef.current.currentTime = 0
-                  }
-                }}
-              >
-                <video
-                  ref={videoRef}
-                  muted
-                  loop
-                  playsInline
-                  className='w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-500'
-                >
-                  <source src='/bg-video/1.mp4' type='video/mp4' />
-                </video>
-                {/* Play Icon Overlay */}
-                <div className='absolute inset-0 flex items-center justify-center'>
-                  <div className='w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform'>
-                    <div className='w-0 h-0 border-t-[6px] border-t-transparent border-l-10 border-l-white border-b-[6px] border-b-transparent ml-1' />
-                  </div>
-                </div>
-                <span className='absolute bottom-2 left-2 text-[10px] font-mono text-white'>
-                  0:00
-                </span>
-              </div>
-            </div>
           </div>
         </motion.div>
       )}
