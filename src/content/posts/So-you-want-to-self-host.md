@@ -17,7 +17,7 @@ Don't be Bob. In the age of AI, where speed is touted as paramount, it is easy t
 
 #### 1. Set Up an SSH Key
 
-Typically, whenever you try to set up a VPS with any provider, you are presented with the option of setting up an SSH key either during the server setup phase or after. Whichever you pick, you will need to have an SSH key lying around somewhere (sometimes the cloud provider hands you one). To create one:
+Typically, whenever you try to set up a VPS with any provider, you are presented with the option of setting up an SSH key either during the server setup phase or after. Whichever you pick, you will need to have an SSH key lying around somewhere (sometimes the VPS provider hands you one). To create one:
 
 ```sh
 ssh-keygen -t ed25519 -C "your_email@example.com"
@@ -197,14 +197,14 @@ This enables automatic reboots and schedules them for 2 a.m. in the server's loc
 ## If something looks wrong
  If you notice something suspicious in your server(such as a spike in outbound traffic), work in this order:
 1. **Don’t delete the server.** Take a snapshot first (most providers offer this), so you can analyze it later.    
-2. **Cut it off from the network.** If you can, use your provider’s firewall or console to block traffic, rather than powering it off.
-3. **Copy the evidence off the server.** Grab /var/log/auth.log (or journalctl output), plus the output of last and lastb. 
-4. **Rebuild from a clean image** and rotate every credential, key, and token that was on the old server
+2. **Cut it off from the network.** Use your provider’s firewall or console to block traffic, rather than powering it off.
+3. **Copy the evidence off the server.** Grab /var/log/auth.log (or journalctl output).
+4. **Rebuild from a clean image** and rotate every credential, key, and token that was on the old server.
 
 
 Following these steps, you'll have a solid security baseline for your VPS. To go further,  you
-could set up automatic off-server backups , and look into the OpenTelemetry and Grafana stack for monitoring alerts and log management. 
+could set up automatic off-server backups, and look into the OpenTelemetry and Grafana stack for monitoring, alerts and log management. 
 
-If your server runs Debian (Trixie or Bookworm) and you're comfortable with Ansible, you're in luck. I turned all of these steps into an Ansible role that applies them in a single run, so you don't have to do them manually. You can find it in the [here](https://github.com/Black-Lotus-Development/debian_security_hardening).
+If your server runs Debian (Trixie or Bookworm) and you're comfortable with Ansible, you're in luck. I turned all of these steps into an Ansible role that applies them in a single run, so you don't have to do them manually. You can find it [here](https://github.com/Black-Lotus-Development/debian_security_hardening).
 
 Black-Lotus builds, secures, and maintains custom software for businesses.  If you need help with a project, [get in touch](/#contact).
