@@ -25,6 +25,7 @@ export async function getPosts() {
       date: data.date,
       category: data.category || "Engineering",
       image: data.image || "/placeholder.jpg",
+      excerpt: data.excerpt || "",
     }
   })
 
