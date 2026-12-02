@@ -1,5 +1,5 @@
 ---
-title: So, you want to self host ? 
+title: So, you want to self-host? 
 date: 30 November 2026
 image: /so-you-want-to-self-host.jpg
 category: Engineering
