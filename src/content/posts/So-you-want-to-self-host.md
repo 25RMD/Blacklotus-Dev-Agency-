@@ -7,7 +7,7 @@ tags: Security ServerSecurity
 author: Omanjie Dominic
 authorImage: /domanjie.jpeg
 ---
-Meet Bob. He had recently ventured into self-hosting. While still in the development phase of his project, he logged on to his VPS provider's dashboard and noticed a huge spike in outbound traffic from his newly rented server. He panicked. He SSHed into his server, copied the auth logs to his local computer, and ran tcpdump to capture the nature of the outbound traffic. He then switched the server off and deleted it (a mistake he would soon come to regret).
+Meet Bob. He had recently ventured into self-hosting. While still in the development phase of his project, he logged on to his VPS dashboard and noticed a huge spike in outbound traffic from his newly rented server. He panicked. He SSHed into his server, copied the auth logs to his local computer, and ran tcpdump to capture the nature of the outbound traffic. He then switched the server off and deleted it (a mistake he would soon come to regret).
 
 Next, he rotated every credential, key, and token that had been on that server and began analysing the logs and the network capture. He noticed that the logs from around the time of the spike were missing, so he could only see auth logs from after that. The network capture showed that his server was sending a flood of SYN packets to another server (about 40,000 packets per second, each about 1,024 bytes). His server was being used to DDoS another. 
 
